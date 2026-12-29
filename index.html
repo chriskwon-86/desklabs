@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Desk Labs">
+<meta name="theme-color" content="#1F3863">
+<title>Desk Labs</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>body{margin:0;background:#F2F3F7}@media (prefers-color-scheme: dark){body{background:#0D1220}}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+// 이 파일은 거의 바꾸지 않는 '껍데기'. 화면 본체(app.js)는 열 때마다 최신을 받아 옴
+// → 홈 화면에 추가한 앱도 GitHub에 app.js만 올리면 바로 새 화면으로 바뀜
+(function () {
+  var t = Date.now();
+  function load(name, next) {
+    var s = document.createElement('script');
+    s.src = name + '?t=' + t;
+    s.onload = next;
+    s.onerror = function () { var b = document.createElement('script'); b.src = name; b.onload = next; document.body.appendChild(b); };   // 오프라인이면 저장된 것
+    document.body.appendChild(s);
+  }
+  load('config.js', function () { load('app.js'); });
+})();
+</script>
+</body>
+</html>
